@@ -1,10 +1,10 @@
-Welcome to the bare metal-setup wiki!
+== Welcome to the bare metal-setup wiki
 
 Kubernetes cluster on bare metal is a good choice. challenges of bare-metal are,  we will not get cloud-native features live load balancer and cloud-native storage, etc.. in order to achieve those we need to depend on other solutions like mettallb service for the load balancer. Even though an on-premise cluster is a good choice and we can achieve this by following below mentioned few steps. Good luck
 
 We are going to configure Kubernetes on Ubuntu 22.04.2.
 
-# Please apply the below steps up to step 10 on both **master and worker nodes**
+=== apply the below steps up to step 10 on both master and worker nodes
 
 1. sudo apt-get install docker.io
 
@@ -26,15 +26,15 @@ We are going to configure Kubernetes on Ubuntu 22.04.2.
 
 10. sudo swapoff -a
 
-**# Below step apply only on Master node**
+=== Below step apply only on Master node
 
 11. sudo hostnamectl set-hostname kmaster
 
-**# Below step apply onlyon Worker node**
+=== Below step apply onlyon Worker node
 
 12. sudo hostnamectl set-hostname kworker
 
-**# Below step apply only on Master node**
+=== Below step apply only on Master node
 
 13. sudo kubeadm init --pod-network-cidr=10.244.0.0/16
 
@@ -48,7 +48,7 @@ We are going to configure Kubernetes on Ubuntu 22.04.2.
 
 18. wget https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
 
-19.kubectl apply -f kube-flannel.yml
+19. kubectl apply -f kube-flannel.yml
 
 20. kubectl get nodes
 
@@ -58,7 +58,7 @@ We are going to configure Kubernetes on Ubuntu 22.04.2.
 
 23. kubectl get nodes
 
-**# Metallb Loadbalancer deployment**
+=== Metallb Loadbalancer deployment
 
 24. kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/v0.9.5/manifests/namespace.yaml
 
@@ -68,12 +68,11 @@ We are going to configure Kubernetes on Ubuntu 22.04.2.
 
 27. kubectl -n metallb-system get all
 
-# **Create  a YAML file for configuring metallb IP pool**
+=== Create  a YAML file for configuring metallb IP pool
 
 28. vi /tmp/metallb.yaml
 
-copy the below contents on metallb.yaml and save exit 
- 
+=== copy the below contents on metallb.yaml and save exit 
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -91,7 +90,7 @@ data:
 
 30. kubectl -n metallb-system get all
 
-**# Deploying a sample Nginx web application**
+=== Deploying a sample Nginx web application
 
 30. kubectl create deploy nginx --image nginx
 
